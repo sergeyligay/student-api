@@ -34,7 +34,7 @@ class GradeCreate(BaseModel):
     course_id: int
     grade: float = Field(ge=0, le=100)
 class GradeUpdate(BaseModel):
-    grade: float = Field(ge=0, le=100)
+    grade: float | None = Field(default=None, ge=0, le=100)
 class GradeResponse(BaseModel):
     grade_id: int
     student_id: int
