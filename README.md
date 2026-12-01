@@ -47,3 +47,4 @@ Design Decisions
 * Deleting a student also deletes their associated grades.
 * Deleting a course is prevented when grades are associated with it.
 * Partial updates are implemented using PATCH requests.
+* For a real school system, I would prefer soft deletion instead of permanently deleting students and courses. This would preserve historical academic records, prevent accidental data loss, and allow administrators to maintain accurate student histories. Courses with existing grades should not be deleted because those grades are important academic records.
