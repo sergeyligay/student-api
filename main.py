@@ -423,7 +423,9 @@ def update_grade(
             detail="Grade not found"
         )
 
-    db_grade.grade = grade.grade
+    update_data = grade.model_dump(exclude_unset=True)
+    if "grade" in update_data and update_data["grade"] is not None:
+        db_grade.grade = update_data["grade"]
 
     db.commit()
     db.refresh(db_grade)
